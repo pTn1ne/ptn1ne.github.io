@@ -59,7 +59,13 @@ function layout({ title, description, body, base = './' }) {
       page.dataset.theme = theme;
       themeColor.content = theme === 'light' ? '#f7faf9' : '#0c1014';
       const button = document.querySelector('#theme-toggle');
-      if (button) button.textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
+      if (button) {
+        const label = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+        button.querySelector('#theme-sun').toggleAttribute('hidden', theme === 'light');
+        button.querySelector('#theme-moon').toggleAttribute('hidden', theme === 'dark');
+      }
     }
 
     applyTheme(savedTheme());
@@ -96,7 +102,15 @@ function layout({ title, description, body, base = './' }) {
         <a href="${base}#posts">Archive</a>
         <a href="${base}#about">About</a>
         <a href="${escape(site.github)}">GitHub</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" hidden>Light mode</button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block">
+            <g id="theme-sun">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path>
+            </g>
+            <path id="theme-moon" d="M20.9 13.4A9 9 0 1 1 10.6 3.1a7.2 7.2 0 0 0 10.3 10.3Z" hidden></path>
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
