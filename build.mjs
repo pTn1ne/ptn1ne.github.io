@@ -42,6 +42,48 @@ function layout({ title, description, body, base = './' }) {
   <meta name="theme-color" content="#0c1014">
   <meta name="description" content="${escape(description)}">
   <title>${escape(title)}</title>
+  <script>
+    const themeKey = 'ptn1ne-theme';
+    const page = document.documentElement;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function savedTheme() {
+      try {
+        return localStorage.getItem(themeKey) === 'light' ? 'light' : 'dark';
+      } catch {
+        return 'dark';
+      }
+    }
+
+    function applyTheme(theme) {
+      page.dataset.theme = theme;
+      themeColor.content = theme === 'light' ? '#f7faf9' : '#0c1014';
+      const button = document.querySelector('#theme-toggle');
+      if (button) button.textContent = theme === 'light' ? 'Dark mode' : 'Light mode';
+    }
+
+    applyTheme(savedTheme());
+    document.addEventListener('DOMContentLoaded', () => {
+      const button = document.querySelector('#theme-toggle');
+      applyTheme(page.dataset.theme);
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const theme = page.dataset.theme === 'light' ? 'dark' : 'light';
+        applyTheme(theme);
+        try {
+          localStorage.setItem(themeKey, theme);
+        } catch {
+          // Switching still works when storage is unavailable.
+        }
+      });
+    });
+    addEventListener('pageshow', (event) => {
+      if (event.persisted) applyTheme(savedTheme());
+    });
+    addEventListener('storage', (event) => {
+      if (event.key === themeKey || event.key === null) applyTheme(savedTheme());
+    });
+  </script>
   <link rel="stylesheet" href="${base}assets/style.css?v=${styleRevision}">
   <link rel="icon" type="image/jpeg" href="${base}favicon.jpg">
 </head>
@@ -54,6 +96,7 @@ function layout({ title, description, body, base = './' }) {
         <a href="${base}#posts">Archive</a>
         <a href="${base}#about">About</a>
         <a href="${escape(site.github)}">GitHub</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" hidden>Light mode</button>
       </nav>
     </div>
   </header>
@@ -122,7 +165,7 @@ for (const post of posts) {
   const folder = new URL('posts/' + post.slug + '/', root);
   await mkdir(folder, { recursive: true });
   await writeFile(new URL('index.html', folder), layout({
-    title: post.title + ' | ' + site.name,
+    title: post.title + ' | ' + site.author,
     description: post.description,
     base: '../../',
     body: `<main id="main" class="wrap article-shell">
