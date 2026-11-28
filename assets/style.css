@@ -30,7 +30,13 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 var(--sans); }
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font: 1rem/1.65 var(--sans);
+  transition: background-color 280ms ease-in-out, color 280ms ease-in-out;
+}
 a { color: inherit; text-underline-offset: .22em; }
 a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
@@ -124,5 +130,5 @@ h2 { font-size: 1.45rem; letter-spacing: -.025em; line-height: 1.2; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .theme-thumb { transition: none; }
+  body, .theme-thumb { transition: none; }
 }
