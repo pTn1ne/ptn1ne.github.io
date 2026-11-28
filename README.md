@@ -1,4 +1,4 @@
-# Hex Notes
+# pTn1ne Blog
 
 An English-language security blog and CTF writeup archive.
 
@@ -32,7 +32,7 @@ description: "A brief description shown on the home page."
 Write the post here in Markdown.
 ```
 
-Use `Blog` or `Writeup` for the type. Put screenshots in `assets/` and use `../../assets/filename.png` in the post. Edit `site.json` to change the site name, author, profile URL, or description. The two included posts are examples you can replace.
+Use `Blog` or `Writeup` for the type. Put screenshots in `assets/` and use `../../assets/filename.png` in the post. Edit `site.json` to change the site name, author, profile URL, or description. Replace `favicon.jpg` to change the browser tab icon.
 
 ## Publish
 

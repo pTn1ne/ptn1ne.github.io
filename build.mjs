@@ -40,7 +40,7 @@ function layout({ title, description, body, base = './' }) {
   <meta name="description" content="${escape(description)}">
   <title>${escape(title)}</title>
   <link rel="stylesheet" href="${base}assets/style.css">
-  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVQIHWMQ/vjhfzAHBcNO1qRbAAAAAElFTkSuQmCC">
+  <link rel="icon" type="image/jpeg" href="${base}favicon.jpg">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -84,7 +84,7 @@ const home = layout({
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span></span> ${escape(site.author)}’s security journal</p>
-        <h1 id="hero-title">Security<br><em>field notes.</em></h1>
+        <h1 id="hero-title"><em>${escape(site.name)}</em></h1>
         <p class="intro">${escape(site.description)}</p>
         <div class="hero-links"><a class="primary" href="#posts">Browse the archive</a><a class="secondary" href="?type=writeup#posts">CTF writeups</a></div>
       </div>
@@ -114,6 +114,7 @@ const home = layout({
 await rm(root, { recursive: true, force: true });
 await mkdir(root, { recursive: true });
 await cp(new URL('assets/', import.meta.url), new URL('assets/', root), { recursive: true });
+await cp(new URL('favicon.jpg', import.meta.url), new URL('favicon.jpg', root));
 await writeFile(new URL('index.html', root), home);
 
 for (const post of posts) {
