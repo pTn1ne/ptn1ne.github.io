@@ -81,7 +81,7 @@ const archive = posts.map((post) => `
   </article>`).join('');
 
 const home = layout({
-  title: site.name + ' | Security research and CTF writeups',
+  title: site.author,
   description: site.description,
   body: `<main id="main" class="wrap">
     <section class="hero" aria-labelledby="hero-title">
