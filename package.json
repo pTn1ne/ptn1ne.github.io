@@ -1,0 +1,11 @@
+{
+  "name": "hex-notes",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "gray-matter": "4.0.3",
+    "markdown-it": "15.0.3"
+  }
+}
