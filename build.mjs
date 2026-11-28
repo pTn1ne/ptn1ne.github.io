@@ -88,7 +88,7 @@ function layout({ title, description, body, base = './' }) {
     });
   </script>
   <link rel="stylesheet" href="${base}assets/style.css?v=${styleRevision}">
-  <link rel="icon" type="image/jpeg" href="${base}favicon.jpg">
+  <link rel="icon" type="image/svg+xml" href="${base}favicon.svg">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -170,7 +170,12 @@ const home = layout({
 await rm(root, { recursive: true, force: true });
 await mkdir(root, { recursive: true });
 await cp(new URL('assets/', import.meta.url), new URL('assets/', root), { recursive: true });
-await cp(new URL('favicon.jpg', import.meta.url), new URL('favicon.jpg', root));
+const portrait = await readFile(new URL('favicon.jpg', import.meta.url));
+await writeFile(new URL('favicon.jpg', root), portrait);
+await writeFile(new URL('favicon.svg', root), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><clipPath id="circle"><circle cx="32" cy="32" r="32"/></clipPath></defs>
+  <image width="64" height="64" preserveAspectRatio="xMidYMid slice" clip-path="url(#circle)" href="data:image/jpeg;base64,${portrait.toString('base64')}"/>
+</svg>`);
 await writeFile(new URL('index.html', root), home);
 
 for (const post of posts) {
